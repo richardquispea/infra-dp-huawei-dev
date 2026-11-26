@@ -1,0 +1,26 @@
+{
+  "environment": "dev",
+  "product": "app",
+  "preferred_region": "la-south-2",
+  "platform": "CCE",
+  "github": "https://github.com/richardquispea/infra-dp-huawei-dev.git",
+  "domain": "demo.laraigo.app",
+  "external_private_network": false,
+  "deployment_approved": false,
+  "kafka_zone_failure_design_resolved": false,
+  "networks": {
+    "vpc": "10.60.0.0/16",
+    "apps_pods": "10.61.0.0/16",
+    "kafka_pods": "10.62.0.0/16",
+    "apps_services": "10.63.0.0/20",
+    "kafka_services": "10.63.16.0/20"
+  },
+  "subnets": {
+    "apps_001": "10.60.10.0/24",
+    "apps_002": "10.60.11.0/24",
+    "kafka_001": "10.60.20.0/24",
+    "kafka_002": "10.60.21.0/24",
+    "data": "10.60.30.0/24",
+    "management": "10.60.40.0/24"
+  }
+}
