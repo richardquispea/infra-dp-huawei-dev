@@ -1,0 +1,19 @@
+bucket   = "dev-laraigo-app-tfstate-001"
+key      = "dev/network/terraform.tfstate"
+region   = "la-south-2"
+endpoints = {
+  s3 = "https://obs.la-south-2.myhuaweicloud.com"
+}
+
+# OBS exige acceso virtual-host en la configuración validada.
+use_path_style = false
+
+# El laboratorio rechazó el bloqueo condicional de OBS. La exclusión se
+# implementa en CodeArts con un único ejecutor/escritor; no habilitar lockfile.
+use_lockfile = false
+
+skip_credentials_validation = true
+skip_region_validation      = true
+skip_requesting_account_id  = true
+skip_metadata_api_check     = true
+

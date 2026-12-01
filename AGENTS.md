@@ -10,3 +10,5 @@
 - Mantener los secretos, el estado de Terraform y los planes guardados fuera de Git.
 - Antes de cualquier despliegue, revisar el plan, los posibles reemplazos o eliminaciones y los costos estimados.
 - Documentar las verificaciones realizadas y distinguirlas de los pasos pendientes.
+
+- Al retomar, leer primero docs/RESUMEN-OPERATIVO.md. Evitar relecturas completas si ya se conocen las instrucciones y no cambiaron. Capturar solo evidencia nueva y actualizar el resumen.

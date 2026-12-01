@@ -1,0 +1,16 @@
+{
+  "Version": "1.1",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": ["obs:object:GetObject", "obs:object:PutObject"],
+      "Resource": ["obs:*:*:object:dev-laraigo-app-tfstate-001/lab/centralized/*"]
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["obs:bucket:ListBucket"],
+      "Resource": ["obs:*:*:bucket:dev-laraigo-app-tfstate-001"],
+      "Condition": {"StringLike": {"obs:prefix": ["lab/centralized/*"]}}
+    }
+  ]
+}

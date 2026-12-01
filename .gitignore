@@ -21,3 +21,11 @@ credentials*.csv
 *.tfplan.*
 *.tfstate.backup
 .terraform.tfstate.lock.info
+
+# Copias y configuraciones locales del backend
+*.dump
+*.backup
+*.sql.gz
+*.tfbackend
+.pgpass
+pgpass.conf

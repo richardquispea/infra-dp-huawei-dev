@@ -1,0 +1,53 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Terraform red: formato",
+      "type": "process",
+      "command": "terraform",
+      "args": ["fmt", "-check", "-diff"],
+      "options": {"cwd": "${workspaceFolder}/environments/dev/10-network"},
+      "problemMatcher": []
+    },
+    {
+      "label": "Terraform red: inicializar validacion",
+      "type": "process",
+      "command": "terraform",
+      "args": ["init", "-backend=false", "-input=false", "-lockfile=readonly"],
+      "options": {"cwd": "${workspaceFolder}/environments/dev/10-network"},
+      "problemMatcher": []
+    },
+    {
+      "label": "Terraform red: validar",
+      "type": "process",
+      "command": "terraform",
+      "args": ["validate"],
+      "options": {"cwd": "${workspaceFolder}/environments/dev/10-network"},
+      "dependsOrder": "sequence",
+      "dependsOn": ["Terraform red: formato", "Terraform red: inicializar validacion"],
+      "problemMatcher": [],
+      "group": {"kind": "build", "isDefault": true}
+    },
+    {
+      "label": "Terraform red: inicializar backend OBS",
+      "type": "process",
+      "command": "terraform",
+      "args": [
+        "init",
+        "-reconfigure",
+        "-input=false",
+        "-backend-config=backend.s3.tfbackend"
+      ],
+      "options": {"cwd": "${workspaceFolder}/environments/dev/10-network"},
+      "problemMatcher": []
+    },
+    {
+      "label": "Terraform red: plan revisable",
+      "type": "process",
+      "command": "terraform",
+      "args": ["plan", "-input=false", "-lock=false"],
+      "options": {"cwd": "${workspaceFolder}/environments/dev/10-network"},
+      "problemMatcher": []
+    }
+  ]
+}

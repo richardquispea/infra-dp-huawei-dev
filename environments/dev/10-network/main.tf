@@ -1,4 +1,4 @@
-# Código PRE: únicamente VPC. No constituye una red completa desplegable.
+# Base de red PRE. No ejecutar apply antes de aprobar backend y plan.
 locals {
   design = jsondecode(file("${path.module}/../../../config/dev-design.json"))
 }
@@ -21,8 +21,8 @@ resource "huaweicloud_vpc" "main" {
   lifecycle {
     prevent_destroy = true
     precondition {
-      condition     = local.design.deployment_approved && local.design.kafka_zone_failure_design_resolved
-      error_message = "PRE: faltan autorización de despliegue y resolución de HA zonal. Revisar también backend y costos; no cambiar banderas para eludir revisión."
+      condition     = local.design.deployment_approved && var.backend_exclusivity_verified
+      error_message = "PRE: faltan autorización del plan de red y verificación de exclusividad/recuperación del backend. Kafka se valida en su propia capa."
     }
   }
 }

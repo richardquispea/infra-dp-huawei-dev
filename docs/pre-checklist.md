@@ -13,7 +13,8 @@
 - [ ] Resolver Kafka y CCE ante pérdida de cualquier zona; mantener requisito del usuario.
 - [ ] RTO/RPO, carga, tamaños y costos completos.
 - [x] Terraform nuevo: fmt/init sin backend/validate exitosos en ambas raíces, según salida compartida por usuario.
-- [ ] Verificar acceso/visibilidad/contenido GitHub; conciliar y publicar por PR.
+- [x] Publicación inicial verificada por coincidencia de commit local/remoto (23f3d7d).
+- [ ] Verificar visibilidad, protección de ramas y flujo de PR para cambios posteriores.
 - [ ] Backend remoto con bloqueo, cifrado y recuperación probado.
 - [ ] Permisos por servicio, delegaciones y acceso administrativo privado.
 - [ ] Implementar y validar subredes, rutas, reglas, NAT, ELB y demás capas.

@@ -19,3 +19,5 @@ Raíz: preflight de lectura original. El usuario verificó anteriormente Git2.55
 environments/dev/10-network: borrador VPC con guardia PRE. config/dev-design.json: plan IP y decisiones sin secretos. No crear recursos hasta configurar backend y resolver HA/costos/permisos.
 
 scripts/Test-Design.ps1 verifica rangos e inventario sin red. scripts/Test-Terraform.ps1 ejecuta fmt/init sin backend/validate en ambas raíces; descarga proveedor y requiere Terraform accesible. No ejecuta plan/apply. El usuario ejecutó fmt -check, init -backend=false -input=false -lockfile=readonly y validate en ambas raíces y compartió resultados exitosos. Evidencia aportada por el usuario, no ejecución del agente. No se inspeccionan credenciales ni se publica estado.
+
+Propuesta de estado dentro de Huawei: [backend y recuperación](docs/backend-huawei.md). Plantilla inactiva en templates/backend-obs.

@@ -1,0 +1,18 @@
+# INACTIVA: candidato para pruebas, NO listo para uso.
+# Completar endpoint oficial y validar bloqueo real antes de activar.
+terraform {
+  backend "s3" {
+    bucket                      = "dev-laraigo-app-tfstate-001"
+    key                         = "dev/network/terraform.tfstate"
+    region                      = "la-south-2"
+    endpoints                   = { s3 = "https://PENDIENTE.invalid" }
+    use_lockfile                = true
+    use_path_style              = true
+    skip_credentials_validation = true
+    skip_region_validation      = true
+    skip_requesting_account_id  = true
+    skip_metadata_api_check     = true
+  }
+}
+# Las opciones skip evitan comprobaciones AWS; no deshabilitan TLS
+# ni conceden permisos OBS. Compatibilidad de firma/checksum pendiente.
