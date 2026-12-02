@@ -1,3 +1,9 @@
+## 2026-12-02 — revisión final anterior al despliegue
+
+Se leyó el log completo de CodeArts #23. Evidencia: `SOURCE_COMMIT=ab2f9ba4f7eaf09a045db43c3e47610b24689306`, `NETWORK_FMT=PASS`, `NETWORK_INIT_OBS=PASS`, `NETWORK_VALIDATE=PASS`, `NETWORK_PLAN=PASS` y `Plan: 7 to add, 0 to change, 0 to destroy`. Recursos enumerados: `huaweicloud_vpc.main` y seis `huaweicloud_vpc_subnet.private` (`apps_001`, `apps_002`, `data`, `kafka_001`, `kafka_002`, `management`). No aparecen NAT, EIP, ELB, CCE, RDS, DCS, modificaciones, reemplazos ni eliminaciones.
+
+Repositorio limpio y sincronizado antes de preparar el paso de aplicación: `de7d6659d064beda4b8aa52823e241b0fbb2044d` local/remoto. Región de diseño `la-south-2`; VPC `10.60.0.0/16`; seis subredes /24 internas sin IP pública ni NAT en esta capa. Se añadió `scripts/codearts-network-apply.sh`, todavía no publicado ni conectado: exige aprobación textual y commit exacto, vuelve a generar el plan, valida por JSON exactamente 1 VPC + 6 subredes y aplica el mismo plan efímero. Sintaxis `sh -n` PASS. No se ejecutó `apply` ni se creó infraestructura.
+
 ## 2026-12-02 — primer plan centralizado habilitado
 
 Rama `prep/huawei-dev` publicada en GitHub, commit `ab2f9ba4f7eaf09a045db43c3e47610b24689306`. CodeArts LA-Santiago, pipeline `dev-laraigo-app-locktest-001`, ejecución #23 finalizó correctamente en 38 s. Marcadores comprobados en la ejecución anterior y corregida: backend OBS inicializado, `fmt` y `validate` PASS; las credenciales privadas existentes quedaron vinculadas también al proveedor Huawei mediante `HW_ACCESS_KEY`/`HW_SECRET_KEY`, sin revelar valores ni ampliar permisos. La ejecución #23 completó la generación del plan y no ejecutó `apply`.

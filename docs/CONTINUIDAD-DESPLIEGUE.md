@@ -40,6 +40,8 @@ Este archivo es el punto único de reanudación si se interrumpe la sesión. No 
 3. Si coincide, conservar el log como evidencia y solicitar aprobación explícita para crear solo esos siete recursos.
 4. El futuro paso de `apply` debe estar separado del paso de plan, fijado al mismo commit y ejecutarse una sola vez en CodeArts. No ejecutar el `apply` desde VS Code porque OBS no proporciona el bloqueo validado.
 
+El ejecutable preparado para ese paso es `scripts/codearts-network-apply.sh`. Permanece bloqueado salvo que reciba simultáneamente `NETWORK_APPLY_APPROVED=APPLY-DEV-NETWORK` y `EXPECTED_SOURCE_COMMIT` igual al commit clonado. Antes de aplicar, inspecciona el plan JSON y exige exactamente 1 VPC y 6 subredes, sin actualizaciones, reemplazos ni eliminaciones. Genera y aplica el mismo archivo de plan efímero. Preparar este archivo no autoriza ejecutarlo.
+
 ## Orden después de la red
 
 1. Seguridad y salida controlada de red.
