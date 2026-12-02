@@ -1,3 +1,9 @@
+## 2026-12-02 — primer plan centralizado habilitado
+
+Rama `prep/huawei-dev` publicada en GitHub, commit `ab2f9ba4f7eaf09a045db43c3e47610b24689306`. CodeArts LA-Santiago, pipeline `dev-laraigo-app-locktest-001`, ejecución #23 finalizó correctamente en 38 s. Marcadores comprobados en la ejecución anterior y corregida: backend OBS inicializado, `fmt` y `validate` PASS; las credenciales privadas existentes quedaron vinculadas también al proveedor Huawei mediante `HW_ACCESS_KEY`/`HW_SECRET_KEY`, sin revelar valores ni ampliar permisos. La ejecución #23 completó la generación del plan y no ejecutó `apply`.
+
+No se creó infraestructura. Antes del primer `apply`, revisar el detalle del plan y confirmar exactamente 1 VPC + 6 subredes, 0 cambios y 0 bajas. La sesión web expiró después de confirmar el resultado exitoso, por lo que el resumen numérico del plan debe volver a verificarse en los logs de #23 antes de autorizar el despliegue.
+
 ## 2026-12-02 — cierre mínimo de PRE para generar el primer plan
 
 Se retiró la precondición HCL que bloqueaba tanto `plan` como `apply`: impedía revisar el plan antes de autorizar el despliegue. La exclusión y la autorización permanecen fuera del HCL, en la ejecución única de CodeArts y su aprobación explícita. No se añadió ninguna tarea local de `apply` ni se creó infraestructura.
