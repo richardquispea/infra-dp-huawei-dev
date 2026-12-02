@@ -1,3 +1,9 @@
+## 2026-12-02 — cierre mínimo de PRE para generar el primer plan
+
+Se retiró la precondición HCL que bloqueaba tanto `plan` como `apply`: impedía revisar el plan antes de autorizar el despliegue. La exclusión y la autorización permanecen fuera del HCL, en la ejecución única de CodeArts y su aprobación explícita. No se añadió ninguna tarea local de `apply` ni se creó infraestructura.
+
+Punto de continuidad autocontenido: `docs/CONTINUIDAD-DESPLIEGUE.md`. Primer alcance invariable: 1 VPC + 6 subredes; 0 cambios y 0 bajas; sin NAT/EIP/ELB/SG/CCE/datos. El siguiente hito es validar localmente, publicar estos cambios y generar el plan autenticado en CodeArts. No ejecutar `apply` antes de revisar ese resultado.
+
 ## 2026-12-01 — preparación de backend y red lista para revisión
 
 Se preparó `environments/dev/10-network/backend.tf` como backend S3 parcial y `backend.s3.tfbackend.example` con OBS `dev-laraigo-app-tfstate-001`, clave `dev/network/terraform.tfstate`, endpoint virtual-host de LA-Santiago y `use_lockfile=false` explícito por el resultado negativo del laboratorio. No contiene credenciales. El archivo operativo `.tfbackend` permanece ignorado y debe existir solo local/efímero.

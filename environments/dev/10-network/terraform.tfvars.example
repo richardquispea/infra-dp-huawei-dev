@@ -1,4 +1,0 @@
-# Copiar localmente como terraform.tfvars únicamente durante una ventana
-# autorizada. terraform.tfvars está excluido de Git.
-backend_exclusivity_verified = false
-

@@ -1,4 +1,4 @@
-# Base de red PRE. No ejecutar apply antes de aprobar backend y plan.
+# Base de red. El plan debe poder generarse antes de autorizar su aplicación.
 locals {
   design = jsondecode(file("${path.module}/../../../config/dev-design.json"))
 }
@@ -20,10 +20,6 @@ resource "huaweicloud_vpc" "main" {
 
   lifecycle {
     prevent_destroy = true
-    precondition {
-      condition     = local.design.deployment_approved && var.backend_exclusivity_verified
-      error_message = "PRE: faltan autorización del plan de red y verificación de exclusividad/recuperación del backend. Kafka se valida en su propia capa."
-    }
   }
 }
 

@@ -1,0 +1,44 @@
+# Continuidad del despliegue de Laraigo
+
+Este archivo es el punto único de reanudación si se interrumpe la sesión. No pegar credenciales, códigos, planes ni estados en Git o en el chat.
+
+## Estado confirmado
+
+- Región: LA-Santiago (`la-south-2`).
+- Rama de trabajo: `prep/huawei-dev`.
+- Terraform: `1.17.2`; proveedor Huawei Cloud: `1.100.0`.
+- Backend: OBS `dev-laraigo-app-tfstate-001`, clave `dev/network/terraform.tfstate`, versionado habilitado.
+- OBS no ofrece bloqueo S3 compatible en la prueba realizada. La exclusión depende de una única ejecución en CodeArts y de no ejecutar `apply` localmente.
+- Primer alcance: una VPC y seis subredes. No incluye NAT, EIP, ELB, reglas de seguridad, CCE, Redis, PostgreSQL ni cargas.
+- El estado inicial válido ya existe en OBS. Recuperación por `VersionId` fue comprobada en laboratorio.
+
+## Reanudación segura desde VS Code
+
+1. Abrir `C:\Users\richardqa\Documents\Codex\infra-dp-huawei-dev`.
+2. Confirmar que la rama y el árbol estén limpios:
+
+   ```powershell
+   git status --short --branch
+   ```
+
+3. Ejecutar la tarea `Terraform red: validar` con `Ctrl+Shift+B`. Debe completar formato, inicialización sin backend y validación.
+4. No ejecutar `terraform apply`, `-lock=false` ni crear un backend local alternativo.
+5. El plan autoritativo se genera en CodeArts con `scripts/codearts-network-check.sh` y estos parámetros privados/no secretos:
+   - `GENERATE_PLAN=true`
+   - `PLAN_REVIEW_APPROVED=true`
+   - credenciales OBS ya almacenadas como parámetros privados.
+6. Aceptar el plan solo si muestra exactamente `1 to add` para la VPC y `6 to add` para subredes, `0 to change` y `0 to destroy`. Revisar también que no haya reemplazos, recursos públicos, NAT, EIP o servicios adicionales.
+7. Guardar la evidencia textual del resumen del plan, sin publicar el archivo binario del plan. El script elimina el plan efímero.
+8. Detenerse antes de `apply` y solicitar aprobación explícita indicando alcance, costo esperado y reversión.
+
+## Orden después de la red
+
+1. Seguridad y salida controlada de red.
+2. Datos privados: PostgreSQL Primary/Standby, Redis Master/Standby y OBS de archivos.
+3. CCE principal para aplicaciones.
+4. CCE secundario para Kafka, con diseño que sobreviva a la pérdida completa de una zona.
+5. Entrada HTTPS, certificado, `demo.laraigo.app`, monitoreo, respaldo y pruebas de recuperación.
+
+## Criterio de parada
+
+Detenerse si hay errores de permisos, cambios/destrucciones inesperados, una región distinta de `la-south-2`, estado local, credenciales visibles, ejecución concurrente o un costo no revisado. No resolver un 403 ampliando permisos generales.
