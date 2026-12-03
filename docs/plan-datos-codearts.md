@@ -4,6 +4,10 @@ Este procedimiento genera únicamente el plan de `environments/dev/20-data`.
 No ejecuta `apply`, no publica el plan como artefacto y elimina sus archivos
 temporales al finalizar.
 
+Si Terraform no está disponible en el ejecutor, el script descarga
+temporalmente la versión 1.17.2 desde HashiCorp y comprueba su SHA256 oficial
+antes de ejecutarla. El binario se elimina junto con el directorio temporal.
+
 ## Alcance esperado
 
 - 2 RDS PostgreSQL 18 Primary/Standby, 4 vCPU/8 GB y 200 GB;

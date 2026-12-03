@@ -49,9 +49,46 @@ if [ "${HW_ACCESS_KEY:-}" = "" ] || [ "${HW_SECRET_KEY:-}" = "" ]; then
   exit 7
 fi
 
-if ! command -v terraform >/dev/null 2>&1; then
-  echo "TERRAFORM=ABSENT"
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "PYTHON3=ABSENT"
   exit 8
+fi
+
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT INT TERM
+
+if ! command -v terraform >/dev/null 2>&1; then
+  python3 - "$tmp" <<'PY'
+import hashlib
+import pathlib
+import platform
+import sys
+import urllib.request
+import zipfile
+
+destination = pathlib.Path(sys.argv[1]) / "bin"
+destination.mkdir()
+version = "1.17.2"
+architecture = {"x86_64": "amd64", "aarch64": "arm64"}.get(platform.machine())
+if not architecture:
+    raise SystemExit("TERRAFORM_ARCH=UNSUPPORTED")
+filename = f"terraform_{version}_linux_{architecture}.zip"
+base = f"https://releases.hashicorp.com/terraform/{version}/"
+sums = urllib.request.urlopen(base + f"terraform_{version}_SHA256SUMS", timeout=60).read().decode()
+expected = next(line.split()[0] for line in sums.splitlines() if line.split()[-1] == filename)
+payload = urllib.request.urlopen(base + filename, timeout=120).read()
+if hashlib.sha256(payload).hexdigest() != expected:
+    raise SystemExit("TERRAFORM_CHECKSUM=MISMATCH")
+archive = destination / filename
+archive.write_bytes(payload)
+with zipfile.ZipFile(archive) as bundle:
+    binary = destination / "terraform"
+    binary.write_bytes(bundle.read("terraform"))
+binary.chmod(0o700)
+print("TERRAFORM_INSTALL=VERIFIED")
+PY
+  PATH="$tmp/bin:$PATH"
+  export PATH
 fi
 
 actual_version="$(terraform version -json | python3 -c 'import json,sys; print(json.load(sys.stdin)["terraform_version"])')"
@@ -60,8 +97,6 @@ if [ "$actual_version" != "1.17.2" ]; then
   exit 9
 fi
 
-tmp="$(mktemp -d)"
-trap 'rm -rf "$tmp"' EXIT INT TERM
 cp "$BACKEND_EXAMPLE" "$tmp/layer.tfbackend"
 printf '[default]\nregion = la-south-2\ns3 =\n    addressing_style = virtual\n' > "$tmp/aws-config"
 export AWS_CONFIG_FILE="$tmp/aws-config"
