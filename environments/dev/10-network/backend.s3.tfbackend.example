@@ -17,3 +17,7 @@ skip_region_validation      = true
 skip_requesting_account_id  = true
 skip_metadata_api_check     = true
 
+# OBS rechazó el checksum S3 calculado por Terraform 1.17.2 al escribir el
+# estado. HashiCorp documenta esta opción para APIs compatibles con S3.
+skip_s3_checksum = true
+

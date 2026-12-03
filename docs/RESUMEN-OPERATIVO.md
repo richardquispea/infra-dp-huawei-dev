@@ -1,3 +1,9 @@
+## 2026-12-02 — despliegue de red detenido de forma segura
+
+Pipeline nuevo `dev-laraigo-app-network-apply-001` (`730a56cba8574d7dbe81dc122a567590`). #1 falló antes de Terraform por sangría Python; corregido y verificado línea por línea. #2 falló en `init` porque el pipeline nuevo no heredó los parámetros privados. El usuario ingresó AK/SK directamente y #3 inicializó OBS, generó `Plan: 7 to add, 0 to change, 0 to destroy` y pasó `NETWORK_SCOPE=APPROVED_1_VPC_6_SUBNETS`.
+
+#3 no creó la VPC: la API devolvió `VPC.0010`, `create_router ... disallowed by policy`. Además, al registrar el error Terraform no pudo escribir estado: OBS devolvió `XAmzContentSHA256Mismatch`. No hay `Creation complete` ni recurso exitoso en el log; no reintentar hasta corregir ambos bloqueos. Se añadió `skip_s3_checksum=true` al backend, opción oficial de HashiCorp para APIs S3 compatibles, y se preparó `templates/iam/network-deployer-temporary-policy.json` con creación/lectura de VPC, subredes, etiquetas y cuota, sin update/delete. La política aún no fue creada ni asignada; requiere autorización específica. Tras un despliegue exitoso, retirar la política temporal y eliminar el marcador de aprobación del pipeline.
+
 ## 2026-12-02 — revisión final anterior al despliegue
 
 Se leyó el log completo de CodeArts #23. Evidencia: `SOURCE_COMMIT=ab2f9ba4f7eaf09a045db43c3e47610b24689306`, `NETWORK_FMT=PASS`, `NETWORK_INIT_OBS=PASS`, `NETWORK_VALIDATE=PASS`, `NETWORK_PLAN=PASS` y `Plan: 7 to add, 0 to change, 0 to destroy`. Recursos enumerados: `huaweicloud_vpc.main` y seis `huaweicloud_vpc_subnet.private` (`apps_001`, `apps_002`, `data`, `kafka_001`, `kafka_002`, `management`). No aparecen NAT, EIP, ELB, CCE, RDS, DCS, modificaciones, reemplazos ni eliminaciones.
