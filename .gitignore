@@ -17,6 +17,7 @@ crash.*.log
 *.pem
 *.key
 credentials*.csv
+inventario-conexiones-privado*
 *kubeconfig*
 *.tfplan.*
 *.tfstate.backup

@@ -1,3 +1,9 @@
+## 2026-12-03 — red de desarrollo desplegada
+
+CodeArts ejecutó correctamente `dev-laraigo-app-network-apply-001` #4 (`61f0c7543f644b529ef322f79ccd69e9`) con el commit exacto `2f31c46de7dfa2d127ecad5dd4e414852cd886df`. Marcadores: `NETWORK_SCOPE=APPROVED_1_VPC_6_SUBNETS`, `PLAN_SUMMARY=7_ADD_0_CHANGE_0_DESTROY`, `Apply complete! Resources: 7 added, 0 changed, 0 destroyed` y `NETWORK_APPLY=PASS`. Se creó la VPC `9a6ee28d-0897-4804-a2bc-f8d43f2f4b8d` y las seis subredes privadas `apps_001`, `apps_002`, `data`, `kafka_001`, `kafka_002` y `management`. No apareció `XAmzContentSHA256Mismatch`; el pipeline finalizó Completed en 1m3s.
+
+Siguiente alcance solicitado, aún no desplegado: dos clústeres CCE independientes (aplicaciones y Kafka), dos PostgreSQL, un Redis, un OBS adicional para archivos y una VM. Antes de aplicar faltan especificaciones finales, costos, HA y un plan exacto por capa. El inventario no secreto se entregará en `docs/inventario-servicios-dev.csv`; contraseñas, AK/SK y kubeconfig nunca entran en Git. El archivo privado final deberá generarse localmente y protegerse.
+
 ## 2026-12-02 — despliegue de red detenido de forma segura
 
 Actualización: se creó en IAM la política temporal `dev-laraigo-app-network-deployer-temp-001` con los alias de acciones aceptados por la consola clásica (`vpc:vpcTags:*` y `vpc:subnetTags:*`; sin `vpc:subnets:list`). Se asignó únicamente al grupo técnico `dev-laraigo-app-tfstate-runner-001` y al proyecto regional `la-south-2 [LA-Santiago]`. Huawei confirmó `Authorization successful. Permissions assigned: 1`. La confirmación invalidará los tokens IAM vigentes dentro de 30 minutos; obtener tokens nuevos antes de ejecutar. Retirar esta autorización temporal después de verificar la red, con confirmación separada. La plantilla local quedó alineada con la política aceptada.

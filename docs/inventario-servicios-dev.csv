@@ -1,0 +1,9 @@
+ambiente,region,servicio,nombre,estado,endpoint_o_url,puerto,usuario,referencia_secreto,red_o_subred,alta_disponibilidad,observaciones
+dev,la-south-2,VPC,dev-laraigo-app-vpc-001,desplegado,no_aplica,no_aplica,no_aplica,no_aplica,10.60.0.0/16,no_aplica,Terraform CodeArts #4
+dev,la-south-2,CCE aplicaciones,dev-laraigo-app-cce-001,pendiente,pendiente,443,pendiente,archivo_privado_local,apps_001 y apps_002,pendiente,No desplegado
+dev,la-south-2,CCE Kafka,dev-laraigo-app-kafka-001,pendiente,pendiente,443,pendiente,archivo_privado_local,kafka_001 y kafka_002,requerida,Segundo cluster independiente
+dev,la-south-2,PostgreSQL 1,dev-laraigo-app-db-001,pendiente,pendiente,5432,pendiente,archivo_privado_local,data,requerida,No desplegado
+dev,la-south-2,PostgreSQL 2,dev-laraigo-app-db-002,pendiente,pendiente,5432,pendiente,archivo_privado_local,data,requerida,No desplegado
+dev,la-south-2,Redis,dev-laraigo-app-redis-001,pendiente,pendiente,6379,pendiente,archivo_privado_local,data,requerida,Colas; Master/Standby 1 GB acordado previamente
+dev,la-south-2,OBS archivos,dev-laraigo-app-files-001,pendiente,pendiente,443,pendiente,archivo_privado_local,no_aplica,versionado_por_definir,Bucket de archivos distinto al backend Terraform
+dev,la-south-2,VM,dev-laraigo-app-vm-001,pendiente,pendiente,22,pendiente,archivo_privado_local,management,pendiente,Finalidad y tamaño por definir
