@@ -1,3 +1,21 @@
+## 2026-12-03 — acceso mínimo al estado de datos asignado
+
+Se creó la política personalizada `dev-laraigo-app-data-state-001` y se
+asignó únicamente al grupo técnico
+`dev-laraigo-app-tfstate-runner-001`, con alcance **Global services**. La
+política permite `GetObject`, `PutObject` y `GetObjectVersion` solamente sobre
+`dev-laraigo-app-tfstate-001/dev/data/*`, y `ListBucket`/
+`ListBucketVersions` condicionados al mismo prefijo. No incluye eliminación,
+otros buckets, otros prefijos ni permisos generales.
+
+El detalle del grupo muestra la política en los registros de autorización
+`Global service [OBS]` y `Global service [Global]`. Huawei advirtió que la
+autorización puede tardar entre 15 y 30 minutos en surtir efecto y que los
+tokens IAM vigentes pueden invalidarse dentro de 30 minutos. Aún no se ejecutó
+el pipeline de datos ni se probó el acceso con esta nueva autorización; la
+prueba debe hacerse después de la propagación y seguirá siendo solo `plan`,
+sin `apply`.
+
 ## 2026-12-03 — red de desarrollo desplegada
 
 CodeArts ejecutó correctamente `dev-laraigo-app-network-apply-001` #4 (`61f0c7543f644b529ef322f79ccd69e9`) con el commit exacto `2f31c46de7dfa2d127ecad5dd4e414852cd886df`. Marcadores: `NETWORK_SCOPE=APPROVED_1_VPC_6_SUBNETS`, `PLAN_SUMMARY=7_ADD_0_CHANGE_0_DESTROY`, `Apply complete! Resources: 7 added, 0 changed, 0 destroyed` y `NETWORK_APPLY=PASS`. Se creó la VPC `9a6ee28d-0897-4804-a2bc-f8d43f2f4b8d` y las seis subredes privadas `apps_001`, `apps_002`, `data`, `kafka_001`, `kafka_002` y `management`. No apareció `XAmzContentSHA256Mismatch`; el pipeline finalizó Completed en 1m3s.
