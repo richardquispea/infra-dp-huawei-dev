@@ -7,13 +7,12 @@
         "vpc:vpcs:create",
         "vpc:vpcs:get",
         "vpc:vpcs:list",
-        "vpc:vpcs:createTags",
-        "vpc:vpcs:listTags",
+        "vpc:vpcTags:create",
+        "vpc:vpcTags:get",
         "vpc:subnets:create",
         "vpc:subnets:get",
-        "vpc:subnets:list",
-        "vpc:subnets:createTags",
-        "vpc:subnets:listTags",
+        "vpc:subnetTags:create",
+        "vpc:subnetTags:get",
         "vpc:quotas:list"
       ]
     }
