@@ -7,7 +7,8 @@ LAYER="${LAYER:-}"
 
 case "$LAYER" in
   20-data)
-    EXPECTED_CREATE_COUNT=16
+    # 2 RDS + 1 DCS + 1 OBS + 1 SG + 1 salida SG + 5 entradas PostgreSQL.
+    EXPECTED_CREATE_COUNT=11
     ;;
   30-platform)
     EXPECTED_CREATE_COUNT=12

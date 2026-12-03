@@ -30,6 +30,10 @@ serán variables privadas del pipeline.
 Después de estos ajustes, `scripts/Test-Terraform.ps1` volvió a completar
 `init -backend=false` y `terraform validate` correctamente en las cuatro
 raíces. No se ejecutó `plan` ni `apply`.
+El plan centralizado de datos queda documentado en
+`docs/plan-datos-codearts.md` y exige exactamente 11 altas, sin cambios,
+bajas ni reemplazos. Las cinco reglas Redis retiradas redujeron el control de
+alcance anterior de 16 a 11 recursos.
 Validación local completada por el usuario desde VS Code el 2026-12-03:
 `scripts/Test-Terraform.ps1` inicializó con backend deshabilitado y ejecutó
 `terraform validate` correctamente en las cuatro raíces vigentes (raíz,
