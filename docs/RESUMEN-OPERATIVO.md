@@ -9,15 +9,27 @@ Siguiente alcance solicitado, aún no desplegado: dos clústeres CCE independien
 Se prepararon las raíces `environments/dev/20-data` y
 `environments/dev/30-platform`, con estado separado en OBS. Datos contiene dos
 PostgreSQL 18 HA 4 vCPU/8 GB/200 GB, Redis 6 HA 1 GB y OBS de archivos privado,
-cifrado, versionado y Multi-AZ. Plataforma contiene dos CCE Standard privados
+cifrado y versionado. Plataforma contiene dos CCE Standard privados
 con un nodo por AZ (aplicaciones 2x 4/8; Kafka 2x 2/4) y una ECS 2/4, Ubuntu
 24.04 o equivalente, disco 100 GB y EIP con SSH restringido.
 
 No se ejecutó plan ni apply y no se crearon recursos en esta actualización.
-Antes del plan deben descubrirse y fijarse los flavors, versión CCE, imagen,
-tipo EIP y disponibilidad Multi-AZ exactos de la cuenta en Santiago; definir par
-SSH y CIDR confiable; completar costos; y conceder al ejecutor CodeArts permisos
-mínimos por capa. Las claves RDS/Redis serán variables privadas del pipeline.
+La consola confirmó los flavors `rds.pg.n1.xlarge.2.ha` y
+`redis.ha.xu1.large.r2.1`. RDS postpago cuesta USD 0.436/h por instancia
+(USD 636.56 estimados por dos instancias y 730 h); la alternativa mensual
+mostrada es USD 263.90 por instancia. Redis postpago cuesta USD 0.034/h
+(USD 24.82 estimados por 730 h); la alternativa mensual mostrada es USD 36.55.
+Redis 6 no admite grupos de seguridad en el formulario regional y OBS no
+muestra Multi-AZ: ambos límites quedan explícitos y no se declararán como
+controles inexistentes. Ambos clústeres CCE usarán `cce.s2.small` (tres nodos
+de control); `cce.s1.small` no cumple alta disponibilidad. Antes del plan aún
+deben fijarse versión y flavors de workers CCE, imagen y flavor ECS, tipo EIP,
+par SSH y CIDR confiable; completar costos; y
+conceder al ejecutor CodeArts permisos mínimos por capa. Las claves RDS/Redis
+serán variables privadas del pipeline.
+Después de estos ajustes, `scripts/Test-Terraform.ps1` volvió a completar
+`init -backend=false` y `terraform validate` correctamente en las cuatro
+raíces. No se ejecutó `plan` ni `apply`.
 Validación local completada por el usuario desde VS Code el 2026-12-03:
 `scripts/Test-Terraform.ps1` inicializó con backend deshabilitado y ejecutó
 `terraform validate` correctamente en las cuatro raíces vigentes (raíz,

@@ -3,7 +3,6 @@ resource "huaweicloud_obs_bucket" "files" {
   acl           = "private"
   storage_class = "STANDARD"
   versioning    = true
-  multi_az      = true
   encryption    = true
   sse_algorithm = "AES256"
 

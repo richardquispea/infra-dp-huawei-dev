@@ -26,9 +26,9 @@ variable "availability_zones" {
 }
 
 variable "cce_cluster_flavor" {
-  description = "Flavor del plano de control CCE verificado en Santiago."
+  description = "Flavor HA del plano de control CCE: tres nodos de control y hasta 50 workers."
   type        = string
-  default     = "cce.s1.small"
+  default     = "cce.s2.small"
 }
 
 variable "cce_cluster_version" {

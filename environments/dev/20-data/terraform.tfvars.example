@@ -7,8 +7,8 @@ kafka_subnet_az1_cidr    = "10.60.20.0/24"
 kafka_subnet_az2_cidr    = "10.60.21.0/24"
 management_subnet_cidr   = "10.60.40.0/24"
 
-postgres_flavor = "REEMPLAZAR_FLAVOR_RDS_HA_4VCPU_8GB"
-redis_flavor    = "REEMPLAZAR_FLAVOR_REDIS_HA_1GB"
+postgres_flavor = "rds.pg.n1.xlarge.2.ha"
+redis_flavor    = "redis.ha.xu1.large.r2.1"
 
 # No añadir postgres_passwords ni redis_password a este archivo.
 # Inyectarlos como TF_VAR_postgres_passwords y TF_VAR_redis_password desde

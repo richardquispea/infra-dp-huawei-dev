@@ -8,7 +8,6 @@ resource "huaweicloud_dcs_instance" "redis" {
   password           = var.redis_password
   vpc_id             = var.vpc_id
   subnet_id          = var.data_subnet_id
-  security_group_id  = huaweicloud_networking_secgroup.data.id
   charging_mode      = "postPaid"
   ssl_enable         = true
 
