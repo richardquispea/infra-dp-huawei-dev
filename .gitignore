@@ -18,6 +18,7 @@ crash.*.log
 *.key
 credentials*.csv
 inventario-conexiones-privado*
+!templates/inventario-conexiones-privado.csv.example
 *kubeconfig*
 *.tfplan.*
 *.tfstate.backup

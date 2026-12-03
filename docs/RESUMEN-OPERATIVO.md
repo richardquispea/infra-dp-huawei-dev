@@ -4,6 +4,25 @@ CodeArts ejecutó correctamente `dev-laraigo-app-network-apply-001` #4 (`61f0c75
 
 Siguiente alcance solicitado, aún no desplegado: dos clústeres CCE independientes (aplicaciones y Kafka), dos PostgreSQL, un Redis, un OBS adicional para archivos y una VM. Antes de aplicar faltan especificaciones finales, costos, HA y un plan exacto por capa. El inventario no secreto se entregará en `docs/inventario-servicios-dev.csv`; contraseñas, AK/SK y kubeconfig nunca entran en Git. El archivo privado final deberá generarse localmente y protegerse.
 
+## 2026-12-03 — código de datos y plataforma preparado, sin aplicar
+
+Se prepararon las raíces `environments/dev/20-data` y
+`environments/dev/30-platform`, con estado separado en OBS. Datos contiene dos
+PostgreSQL 18 HA 4 vCPU/8 GB/200 GB, Redis 6 HA 1 GB y OBS de archivos privado,
+cifrado, versionado y Multi-AZ. Plataforma contiene dos CCE Standard privados
+con un nodo por AZ (aplicaciones 2x 4/8; Kafka 2x 2/4) y una ECS 2/4, Ubuntu
+24.04 o equivalente, disco 100 GB y EIP con SSH restringido.
+
+No se ejecutó plan ni apply y no se crearon recursos en esta actualización.
+Antes del plan deben descubrirse y fijarse los flavors, versión CCE, imagen,
+tipo EIP y disponibilidad Multi-AZ exactos de la cuenta en Santiago; definir par
+SSH y CIDR confiable; completar costos; y conceder al ejecutor CodeArts permisos
+mínimos por capa. Las claves RDS/Redis serán variables privadas del pipeline.
+Validación local completada por el usuario desde VS Code el 2026-12-03:
+`scripts/Test-Terraform.ps1` inicializó con backend deshabilitado y ejecutó
+`terraform validate` correctamente en las cuatro raíces vigentes (raíz,
+10-network, 20-data y 30-platform). No se ejecutó plan ni apply.
+
 ## 2026-12-02 — despliegue de red detenido de forma segura
 
 Actualización: se creó en IAM la política temporal `dev-laraigo-app-network-deployer-temp-001` con los alias de acciones aceptados por la consola clásica (`vpc:vpcTags:*` y `vpc:subnetTags:*`; sin `vpc:subnets:list`). Se asignó únicamente al grupo técnico `dev-laraigo-app-tfstate-runner-001` y al proyecto regional `la-south-2 [LA-Santiago]`. Huawei confirmó `Authorization successful. Permissions assigned: 1`. La confirmación invalidará los tokens IAM vigentes dentro de 30 minutos; obtener tokens nuevos antes de ejecutar. Retirar esta autorización temporal después de verificar la red, con confirmación separada. La plantilla local quedó alineada con la política aceptada.

@@ -8,6 +8,26 @@
   "external_private_network": false,
   "deployment_approved": false,
   "kafka_zone_failure_design_resolved": false,
+  "requested_capacity": {
+    "cce_apps_total": {
+      "nodes": 2,
+      "vcpu_per_node": 4,
+      "ram_gb_per_node": 8
+    },
+    "cce_kafka_total": {
+      "nodes": 2,
+      "vcpu_per_node": 2,
+      "ram_gb_per_node": 4
+    },
+    "postgres_instances": 2,
+    "postgres_vcpu_per_node": 4,
+    "postgres_ram_gb_per_node": 8,
+    "postgres_storage_gb": 200,
+    "redis_capacity_gb": 1,
+    "vm_vcpu": 2,
+    "vm_ram_gb": 4,
+    "vm_system_disk_gb": 100
+  },
   "networks": {
     "vpc": "10.60.0.0/16",
     "apps_pods": "10.61.0.0/16",

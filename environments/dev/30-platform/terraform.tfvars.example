@@ -1,0 +1,14 @@
+vpc_id = "9a6ee28d-0897-4804-a2bc-f8d43f2f4b8d"
+
+apps_subnet_az1_id  = "24562665-c5f9-4a34-82d3-bc542f9f0ee4"
+apps_subnet_az2_id  = "58dc5fd2-6c5e-48ce-844f-3249ebb41d45"
+kafka_subnet_az1_id = "b6ae575f-c23b-4bed-98cb-ab29cccfe13d"
+kafka_subnet_az2_id = "36515832-7b95-4bfa-82e2-4ed24060ab23"
+management_subnet_id = "b2da5269-9d49-4931-9faf-2841c94d1141"
+
+apps_node_flavor  = "REEMPLAZAR_FLAVOR_4VCPU_8GB"
+kafka_node_flavor = "REEMPLAZAR_FLAVOR_2VCPU_4GB"
+vm_flavor         = "REEMPLAZAR_FLAVOR_2VCPU_4GB"
+vm_image_id       = "REEMPLAZAR_IMAGEN_UBUNTU_24_04"
+ssh_key_pair_name = "REEMPLAZAR_PAR_DE_CLAVES_EXISTENTE"
+trusted_ssh_cidr  = "REEMPLAZAR_IP_PUBLICA_CON_MASCARA_32"

@@ -1,0 +1,14 @@
+bucket = "dev-laraigo-app-tfstate-001"
+key    = "dev/platform/terraform.tfstate"
+region = "la-south-2"
+endpoints = {
+  s3 = "https://obs.la-south-2.myhuaweicloud.com"
+}
+
+use_path_style              = false
+use_lockfile                = false
+skip_credentials_validation = true
+skip_region_validation      = true
+skip_requesting_account_id  = true
+skip_metadata_api_check     = true
+skip_s3_checksum            = true

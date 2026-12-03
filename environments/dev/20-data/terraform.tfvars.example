@@ -1,0 +1,15 @@
+vpc_id         = "9a6ee28d-0897-4804-a2bc-f8d43f2f4b8d"
+data_subnet_id = "fcea4b67-c84c-4c25-b76b-4a4a8921de31"
+
+apps_subnet_az1_cidr     = "10.60.10.0/24"
+apps_subnet_az2_cidr     = "10.60.11.0/24"
+kafka_subnet_az1_cidr    = "10.60.20.0/24"
+kafka_subnet_az2_cidr    = "10.60.21.0/24"
+management_subnet_cidr   = "10.60.40.0/24"
+
+postgres_flavor = "REEMPLAZAR_FLAVOR_RDS_HA_4VCPU_8GB"
+redis_flavor    = "REEMPLAZAR_FLAVOR_REDIS_HA_1GB"
+
+# No añadir postgres_passwords ni redis_password a este archivo.
+# Inyectarlos como TF_VAR_postgres_passwords y TF_VAR_redis_password desde
+# parámetros privados del pipeline centralizado.

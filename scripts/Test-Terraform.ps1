@@ -1,7 +1,14 @@
 param([string]$TerraformPath = 'terraform')
 $ErrorActionPreference = 'Stop'
 $project = Split-Path $PSScriptRoot -Parent
-foreach ($root in @($project, (Join-Path $project 'environments/dev/10-network'))) {
+$roots = @(
+    $project,
+    (Join-Path $project 'environments/dev/10-network'),
+    (Join-Path $project 'environments/dev/20-data'),
+    (Join-Path $project 'environments/dev/30-platform')
+) | Where-Object { Test-Path -LiteralPath $_ }
+
+foreach ($root in $roots) {
     Push-Location $root
     try {
         & $TerraformPath fmt -check

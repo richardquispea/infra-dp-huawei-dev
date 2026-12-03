@@ -21,3 +21,20 @@ Documentos principales: preparacion-despliegue.md, application-inventory.csv, co
 La raíz conserva el preflight original y sus versiones; no se movió estado. environments/dev/10-network contiene solo VPC con guardia PRE; no es una implementación completa. Las demás capas se documentan antes de crear código verificable. Backend remoto, HA, permisos y costos son condiciones anteriores al despliegue.
 
 - Estado y respaldos exclusivamente en Huawei confirmado por usuario. PostgreSQL descartado para estado por decisión del usuario. Propuesta OBS para estado/versiones y backend S3 candidato; bloqueo pendiente de prueba real, ver backend-huawei.md. No se activa ni crea infraestructura.
+
+## Capacidades confirmadas — 2026-12-03
+
+- CCE aplicaciones: capacidad total 8 vCPU/16 GB, distribuida en dos nodos de
+  4 vCPU/8 GB, uno por zona.
+- CCE Kafka: capacidad total 4 vCPU/8 GB, distribuida en dos nodos de
+  2 vCPU/4 GB, uno por zona. Esta capa solo crea el clúster; Kafka se instalará
+  posteriormente como carga contenedorizada.
+- Dos RDS PostgreSQL 18 Primary/Standby entre `la-south-2a` y `la-south-2b`,
+  cada uno con 4 vCPU/8 GB y 200 GB Cloud SSD.
+- DCS Redis 6 Master/Standby entre ambas zonas, 1 GB, destinado a colas.
+- OBS de archivos privado, cifrado, versionado y Multi-AZ, separado del backend.
+- ECS Ubuntu 24.04 o imagen equivalente aprobada, 2 vCPU/4 GB, disco de sistema
+  100 GB y EIP; SSH solo desde un CIDR confiable.
+- La capacidad solicitada al clúster Kafka no resuelve por sí sola el requisito
+  de sobrevivir la pérdida completa de cualquiera de dos zonas. No afirmar esa
+  garantía hasta diseñar y probar el quorum y la persistencia en 40-workloads.

@@ -1,0 +1,8 @@
+ambiente,servicio,nombre,url_o_host,puerto,usuario,referencia_secreto,observaciones
+dev,PostgreSQL 1,dev-laraigo-app-db-001,PENDIENTE,5432,root,PENDIENTE_GESTOR_SEGURO,No guardar la clave en Git
+dev,PostgreSQL 2,dev-laraigo-app-db-002,PENDIENTE,5432,root,PENDIENTE_GESTOR_SEGURO,No guardar la clave en Git
+dev,Redis,dev-laraigo-app-redis-001,PENDIENTE,6379,no_aplica,PENDIENTE_GESTOR_SEGURO,TLS habilitado
+dev,CCE aplicaciones,dev-laraigo-app-cce-001,PENDIENTE,443,RBAC,PENDIENTE_KUBECONFIG_SEGURO,API privada
+dev,CCE Kafka,dev-laraigo-app-kafka-001,PENDIENTE,443,RBAC,PENDIENTE_KUBECONFIG_SEGURO,API privada
+dev,OBS archivos,dev-laraigo-app-files-001,PENDIENTE,443,PENDIENTE_IDENTIDAD,PENDIENTE_GESTOR_SEGURO,Bucket privado
+dev,VM,dev-laraigo-app-vm-001,PENDIENTE,22,ubuntu,PENDIENTE_CLAVE_SSH,IP pública
