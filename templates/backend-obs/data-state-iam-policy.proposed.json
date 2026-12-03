@@ -1,0 +1,33 @@
+{
+  "Version": "1.1",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "obs:object:GetObject",
+        "obs:object:PutObject",
+        "obs:object:GetObjectVersion"
+      ],
+      "Resource": [
+        "obs:*:*:object:dev-laraigo-app-tfstate-001/dev/data/*"
+      ]
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "obs:bucket:ListBucket",
+        "obs:bucket:ListBucketVersions"
+      ],
+      "Resource": [
+        "obs:*:*:bucket:dev-laraigo-app-tfstate-001"
+      ],
+      "Condition": {
+        "StringLike": {
+          "obs:prefix": [
+            "dev/data/*"
+          ]
+        }
+      }
+    }
+  ]
+}

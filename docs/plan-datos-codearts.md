@@ -65,3 +65,12 @@ Antes de preparar un `apply` separado se debe comprobar en el log:
 
 El plan no autoriza el despliegue. El `apply` requerirá una confirmación
 independiente después de revisar alcance y costos.
+
+## Acceso al estado
+
+La política propuesta
+`templates/backend-obs/data-state-iam-policy.proposed.json` concede únicamente
+lectura, escritura y recuperación de versiones bajo `dev/data/*` del bucket de
+estado actual. No concede eliminación, otros buckets ni otros prefijos. Su
+creación y asignación a la identidad técnica requieren autorización explícita
+y no deben confundirse con permisos para crear RDS, DCS, OBS o reglas de red.
