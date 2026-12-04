@@ -50,6 +50,17 @@ El ejecutable preparado para ese paso es `scripts/codearts-network-apply.sh`. Pe
 4. CCE secundario para Kafka, con diseño que sobreviva a la pérdida completa de una zona.
 5. Entrada HTTPS, certificado, `demo.laraigo.app`, monitoreo, respaldo y pruebas de recuperación.
 
+## Aplicación de datos autorizada — 2026-12-04
+
+El usuario autorizó iniciar el despliegue completo. Para `20-data`, ejecutar
+exclusivamente `scripts/codearts-data-apply.sh` en CodeArts con el commit
+publicado exacto. El script solo continúa con 11 altas: 2 RDS, 1 DCS, 1 OBS,
+1 grupo de seguridad y 6 reglas; rechaza cualquier cambio, baja o reemplazo y
+aplica el mismo plan efímero. Requiere `DATA_APPLY_APPROVED=APPLY-DEV-DATA`,
+`EXPECTED_SOURCE_COMMIT` y los secretos privados ya definidos. La plataforma
+permanece bloqueada hasta reemplazar flavors, imagen, par SSH y CIDR confiable
+por valores reales de Santiago.
+
 ## Criterio de parada
 
 Detenerse si hay errores de permisos, cambios/destrucciones inesperados, una región distinta de `la-south-2`, estado local, credenciales visibles, ejecución concurrente o un costo no revisado. No resolver un 403 ampliando permisos generales.
